@@ -8,7 +8,7 @@ model is used for, what kind of model it is, and how much data it was trained on
 
 The table and the code were built with Claude (Anthropic), used through Claude Code. The
 authors decided what to include and checked the results. See
-[How the table was built](#how-the-table-was-built) and [`prompts/`](prompts/).
+[How the table was built](#how-the-table-was-built) and the [scope rubric](scope_rubric.md).
 
 ## Figures
 
@@ -48,7 +48,7 @@ publication year and dataset size (log scale).
 ```
 dataset_sizes.csv              the meta-dataset: one row per study (drives all three figures)
 source_check_evidence.json     the blind re-read of each primary source, with quotes
-prompts/                       the scope rubric and the prompts Claude worked from
+scope_rubric.md                inclusion criteria and what each fit score means
 code/
   make_model_type_figure.py    → figures/dataset_size_by_model_type.*
   make_application_figures.py  → figures/dataset_size_by_application_<class>.*
@@ -82,7 +82,7 @@ requirements.txt
 | `source_check` | `confirmed` if the source check found the recorded values right; `corrected` if one or more were changed to match the source. |
 | `in_scope` | `yes` for every row (see the fit score). |
 | `how_found` | `chosen by the authors` (23 studies) or `found by Claude literature search` (54). |
-| `fit_score` | Fit to the review's scope, 1–5; only studies scoring 4 or 5 are included. See [`prompts/scope_rubric.md`](prompts/scope_rubric.md). |
+| `fit_score` | Fit to the review's scope, 1–5; only studies scoring 4 or 5 are included. See [`scope_rubric.md`](scope_rubric.md). |
 | `fit_rationale` | One-line reason for the score. Blank for studies chosen by the authors. |
 | `citation` | Full reference, checked against Crossref. |
 
@@ -103,14 +103,13 @@ more confidence than across research types.
 
 1. **Selection.** The authors chose 23 studies. Claude's literature-search agents found
    candidates for each material class and gave every candidate, and the authors' 23, a
-   fit score from 1 to 5 against the review's scope rubric (`prompts/scope_rubric.md`). Studies
+   fit score from 1 to 5 against the review's scope rubric (`scope_rubric.md`). Studies
    scoring 4 or 5 were kept. The authors then removed studies outside the applications
    shown in the figures.
 2. **Labelling.** Claude recorded application, research type, model type, dataset size
    and the other columns from each paper.
 3. **Source check.** In November 2026 Claude sub-agents re-read every study's primary
-   source without seeing the recorded values, using the prompt in
-   `prompts/source_check_prompt.md`. Their findings, with verbatim quotes and the URLs
+   source without seeing the recorded values. Their findings, with verbatim quotes and the URLs
    read, are in `source_check_evidence.json`. 58 sources were read in full text, 14 as a
    preprint or accepted manuscript, 8 as abstract only, and 1 could not be reached.
    Where the source clearly supported a different value, Claude corrected the table;
