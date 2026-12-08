@@ -148,3 +148,9 @@ macOS.
 - Application categories were proposed by Claude; several studies could fit more than
   one.
 - 24 dataset sizes are derived rather than stated in the paper.
+
+## Licence
+
+MIT (see [`LICENSE`](LICENSE)). It covers the code, the table, the figures and the
+rubric. The quotes in `source_check_evidence.json` are short excerpts from the cited
+papers and remain their publishers' copyright.
